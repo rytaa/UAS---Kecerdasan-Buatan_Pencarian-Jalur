@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulasi Pencarian Jalur Cerdas</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div><p class="eyebrow">UAS Kecerdasan Buatan · Kategori B</p>
+    <h1>Simulasi Pencarian Jalur Cerdas</h1>
+    <p class="muted">Eksplorasi BFS, Dijkstra, Greedy Best-First, dan A* pada peta berbasis grid.</p></div>
+</header>
+<main>
+  <section class="panel guide">
+    <details open><summary>Petunjuk penggunaan</summary>
+      <ol>
+        <li>Pilih ukuran grid dan mode gambar, lalu klik/seret pada peta.</li>
+        <li>Gunakan tembok sebagai penghalang dan lumpur sebagai area berbiaya lebih tinggi.</li>
+        <li>Pilih algoritma, jenis gerak, dan heuristik, kemudian tekan Jalankan.</li>
+        <li>Gunakan Bandingkan Semua untuk membandingkan empat algoritma pada peta yang sama.</li>
+      </ol>
+    </details>
+  </section>
+  <section class="workspace">
+    <aside class="panel controls">
+      <label>Ukuran grid<select id="size"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></label>
+      <div><h3>Mode gambar</h3><div class="tools">
+        <button data-mode="wall" class="selected">Tembok</button><button data-mode="mud">Lumpur</button>
+        <button data-mode="erase">Hapus</button><button data-mode="start">Start</button><button data-mode="goal">Goal</button>
+      </div></div>
+      <label>Algoritma<select id="algo"><option value="bfs">BFS</option><option value="dijkstra">Dijkstra</option><option value="greedy">Greedy Best-First</option><option value="astar" selected>A* (A-Star)</option></select></label>
+      <label>Jenis gerak<select id="move"><option value="4">4 arah</option><option value="8">8 arah (diagonal)</option></select></label>
+      <label>Heuristik<select id="heur"><option value="manhattan">Manhattan</option><option value="euclidean">Euclidean</option><option value="octile">Octile</option></select></label>
+      <label>Kecepatan animasi<input id="speed" type="range" min="1" max="100" value="70"></label>
+      <div class="actions"><button class="primary" id="run">Jalankan</button><button class="accent" id="compare">Bandingkan semua</button><button id="random">Peta acak</button><button id="reset">Ulangi</button><button id="clear">Bersihkan</button></div>
+      <p id="message" role="status"></p>
+    </aside>
+    <section class="panel map-panel"><canvas id="board" width="600" height="600"></canvas>
+      <div class="legend"><span><i class="start"></i>Start</span><span><i class="goal"></i>Goal</span><span><i class="wall"></i>Tembok</span><span><i class="mud"></i>Lumpur</span><span><i class="visited"></i>Dieksplorasi</span><span><i class="path"></i>Rute</span></div>
+    </section>
+    <aside class="panel result">
+      <h2>Hasil pencarian</h2><dl>
+        <dt>Algoritma</dt><dd id="rAlgo">-</dd><dt>Status</dt><dd id="rStatus">-</dd>
+        <dt>Node dieksplorasi</dt><dd id="rExplored">-</dd><dt>Panjang rute</dt><dd id="rSteps">-</dd>
+        <dt>Biaya rute</dt><dd id="rCost">-</dd><dt>Waktu eksekusi</dt><dd id="rTime">-</dd>
+      </dl>
+    </aside>
+  </section>
+  <section class="panel"><h2>Perbandingan algoritma</h2><div id="comparison" class="muted">Tekan “Bandingkan semua” untuk melihat hasil.</div></section>
+  <section class="panel"><h2>Skenario uji otomatis</h2><button class="primary" id="tests">Jalankan 6 skenario uji</button><div id="testResults"></div></section>
+  <section class="panel methods"><h2>Ringkasan metode</h2>
+    <p><b>BFS</b> menelusuri node per tingkat dengan antrian FIFO dan mengutamakan jumlah langkah.</p>
+    <p><b>Dijkstra</b> memilih node dengan biaya kumulatif terkecil sehingga mencari rute berbiaya minimum.</p>
+    <p><b>Greedy Best-First</b> memilih node berdasarkan nilai heuristik menuju tujuan, tetapi tidak menjamin rute optimal.</p>
+    <p><b>A*</b> menggunakan f(n) = g(n) + h(n), yaitu biaya yang sudah ditempuh ditambah perkiraan biaya ke tujuan.</p>
+    <p>Biaya rumput = 1, lumpur = 5, tembok tidak dapat dilewati, dan langkah diagonal bernilai √2 kali biaya terrain.</p>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body></html>
